@@ -1,0 +1,200 @@
+/* ============ Carpintería App — Tema madera premium ============ */
+:root{
+  --bg:#141210;
+  --bg2:#1b1815;
+  --panel:#211d19;
+  --panel2:#2b251f;
+  --line:#3d352c;
+  --text:#f0e9df;
+  --muted:#a89c8c;
+  --accent:#e8963c;
+  --accent2:#c97a1e;
+  --accent-soft:rgba(232,150,60,.14);
+  --danger:#d05b3f;
+  --ok:#7ba05b;
+  --radius:14px;
+  --shadow:0 8px 28px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  background:
+    radial-gradient(1200px 500px at 80% -10%, rgba(232,150,60,.07), transparent 60%),
+    radial-gradient(900px 400px at -10% 110%, rgba(232,150,60,.05), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+code{background:var(--panel2);padding:1px 6px;border-radius:5px;font-size:.85em;color:var(--accent)}
+
+/* ---------- Header ---------- */
+.app-header{
+  display:flex;align-items:center;gap:22px;
+  padding:14px 26px;
+  background:linear-gradient(180deg, rgba(43,37,31,.95), rgba(33,29,25,.92));
+  border-bottom:1px solid var(--line);
+  box-shadow:0 4px 18px rgba(0,0,0,.35);
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(8px);
+  flex-wrap:wrap;
+}
+.brand{font-size:20px;letter-spacing:.3px;display:flex;align-items:baseline;gap:10px}
+.brand strong{
+  background:linear-gradient(120deg,#f5c07a,var(--accent));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.brand span{color:var(--muted);font-size:12px;font-weight:400}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+.tab{
+  background:transparent;border:1px solid transparent;color:var(--muted);
+  padding:9px 16px;border-radius:10px;cursor:pointer;font-size:14px;
+  transition:all .18s ease;
+}
+.tab:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.tab.active{
+  background:var(--accent-soft);
+  color:var(--accent);
+  border-color:rgba(232,150,60,.35);
+  box-shadow:inset 0 0 0 1px rgba(232,150,60,.15);
+}
+.current{
+  margin-left:auto;color:var(--muted);font-size:13px;
+  background:var(--panel2);padding:6px 14px;border-radius:20px;border:1px solid var(--line);
+}
+
+/* ---------- Layout ---------- */
+main{padding:26px;max-width:1240px;margin:0 auto}
+.panel{display:none;animation:fadeIn .25s ease}
+.panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+h2{
+  margin:0;font-size:22px;font-weight:600;letter-spacing:.2px;
+  display:flex;align-items:center;gap:10px;
+}
+h2::before{
+  content:"";width:4px;height:22px;border-radius:3px;
+  background:linear-gradient(180deg,var(--accent),var(--accent2));
+}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.hint{color:var(--muted);font-size:13px;line-height:1.55}
+
+/* ---------- Botones ---------- */
+button{
+  background:var(--panel2);border:1px solid var(--line);color:var(--text);
+  padding:9px 16px;border-radius:10px;cursor:pointer;font-size:14px;
+  transition:all .15s ease;font-family:inherit;
+}
+button:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.3)}
+button:active{transform:translateY(0)}
+button.primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  border-color:transparent;color:#1a1208;font-weight:600;
+  box-shadow:0 4px 14px rgba(232,150,60,.3);
+}
+button.primary:hover{box-shadow:0 6px 20px rgba(232,150,60,.45);filter:brightness(1.06)}
+button.danger{color:var(--danger)}
+button.danger:hover{border-color:var(--danger);background:rgba(208,91,63,.1)}
+
+/* ---------- Tarjetas de proyectos ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:16px}
+.card{
+  background:linear-gradient(160deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;transition:all .2s ease;
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),transparent);
+  opacity:0;transition:opacity .2s;
+}
+.card:hover{border-color:rgba(232,150,60,.4);transform:translateY(-3px);box-shadow:var(--shadow)}
+.card:hover::before{opacity:1}
+.card.active{border-color:var(--accent);box-shadow:0 0 0 1px rgba(232,150,60,.3), var(--shadow)}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{color:var(--muted);font-size:13px;margin:0 0 14px;line-height:1.5}
+.card-actions{display:flex;gap:8px}
+
+/* ---------- Tabla ---------- */
+.table-wrap{
+  overflow:auto;border:1px solid var(--line);border-radius:var(--radius);
+  margin-top:12px;box-shadow:var(--shadow);
+}
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--panel)}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{
+  background:var(--panel2);position:sticky;top:0;z-index:2;
+  font-weight:600;color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:.5px;
+}
+tbody tr{transition:background .12s}
+tbody tr:hover{background:rgba(232,150,60,.06)}
+td.left,th.left{text-align:left;max-width:340px;white-space:normal;font-weight:500}
+tfoot th{text-align:right;background:var(--panel2);font-size:13px}
+tfoot tr.grand th{color:var(--accent);font-size:16px;padding:12px}
+td input{
+  width:95px;background:var(--bg);border:1px solid var(--line);color:var(--text);
+  border-radius:8px;padding:5px 8px;text-align:right;font-size:13px;transition:border-color .15s;
+}
+td input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(232,150,60,.15)}
+
+/* ---------- Visor 3D ---------- */
+.viewer-wrap{display:flex;gap:16px;margin-top:12px}
+#viewer{
+  flex:1;height:540px;min-width:0;
+  background:radial-gradient(ellipse at 50% 30%, #242a31, #171b20);
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);
+}
+#viewer canvas{display:block}
+#piece-info{
+  width:260px;background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px;font-size:13px;box-shadow:var(--shadow);
+  align-self:flex-start;
+}
+#piece-info h4{margin:0 0 10px;color:var(--accent);font-size:15px}
+#piece-info p{margin:6px 0;line-height:1.6}
+.legend{margin-top:12px;display:flex;gap:16px;flex-wrap:wrap}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);
+  background:var(--panel2);padding:5px 12px;border-radius:20px;border:1px solid var(--line);
+}
+.chip i{width:14px;height:14px;border-radius:4px;display:inline-block;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+
+/* ---------- Resumen / config ---------- */
+.summary{
+  background:linear-gradient(160deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;margin-top:14px;font-size:15px;box-shadow:var(--shadow);
+}
+.summary b{color:var(--accent)}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin:16px 0}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+input,textarea{
+  background:var(--panel2);border:1px solid var(--line);color:var(--text);
+  border-radius:10px;padding:10px 12px;font-size:14px;transition:all .15s;font-family:inherit;
+}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(232,150,60,.15)}
+.logo-preview{max-height:70px;background:#fff;border-radius:10px;padding:6px;display:none;box-shadow:var(--shadow)}
+
+/* ---------- Dialog ---------- */
+dialog{
+  background:linear-gradient(160deg,var(--panel2),var(--panel));
+  color:var(--text);border:1px solid var(--line);border-radius:18px;
+  padding:26px;width:min(460px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.6);
+}
+dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
+dialog h3{margin-top:0;font-size:19px}
+dialog label{margin-bottom:12px}
+dialog menu{display:flex;justify-content:flex-end;gap:10px;padding:0;margin:18px 0 0}
+
+/* ---------- Responsive ---------- */
+@media (max-width:860px){
+  .viewer-wrap{flex-direction:column}
+  #piece-info{width:100%}
+  .current{margin-left:0;width:100%;text-align:center}
+  .app-header{gap:12px}
+}

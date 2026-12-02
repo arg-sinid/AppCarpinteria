@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Carpintería · Despiece, 3D y Presupuesto</title>
+<link rel="stylesheet" href="css/style.css"/>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+<script type="importmap">
+{"imports":{
+  "three":"https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="brand">🪚 <strong>Carpintería</strong><span>Despiece · 3D · Presupuesto</span></div>
+  <nav>
+    <button class="tab active" data-tab="proyectos">Proyectos</button>
+    <button class="tab" data-tab="piezas">Piezas</button>
+    <button class="tab" data-tab="vista3d">3D</button>
+    <button class="tab" data-tab="presupuesto">Presupuesto</button>
+    <button class="tab" data-tab="config">Config</button>
+  </nav>
+  <div id="current-project" class="current"></div>
+</header>
+
+<main>
+
+<section class="panel active" id="panel-proyectos">
+  <div class="panel-head">
+    <h2>Proyectos</h2>
+    <button id="btn-new-project" class="primary">+ Nuevo proyecto</button>
+  </div>
+  <p class="hint">Todo se guarda localmente en tu navegador (IndexedDB). No hay servidor ni cuenta.</p>
+  <div id="project-list" class="cards"></div>
+</section>
+
+<section class="panel" id="panel-piezas">
+  <div class="panel-head">
+    <h2>Lista de corte</h2>
+    <div class="actions">
+      <button id="btn-import-csv">⬆ Importar CSV (SketchUp)</button>
+      <button id="btn-import-model">⬆ Importar modelo 3D (.glb / .gltf)</button>
+      <input type="file" id="file-csv" accept=".csv" hidden>
+      <input type="file" id="file-model" accept=".glb,.gltf" hidden>
+    </div>
+  </div>
+  <p class="hint">También podés arrastrar archivos sobre la ventana. El CSV debe tener el formato de
+  <em>SketchUp → Generar informe</em>: <code>Cantidad;Longitud;Anchura;Designación;Grosor;Nombre del material</code>.
+  Cargá precios por m² en la tabla para armar el presupuesto.</p>
+  <div class="table-wrap">
+    <table id="pieces-table">
+      <thead><tr>
+        <th>Cant.</th><th class="left">Designación</th><th>Largo</th><th>Ancho</th><th>Grosor</th>
+        <th>Material</th><th>m² c/u</th><th>Precio/m²</th><th>Subtotal</th>
+      </tr></thead>
+      <tbody></tbody>
+      <tfoot></tfoot>
+    </table>
+  </div>
+</section>
+
+<section class="panel" id="panel-vista3d">
+  <div class="panel-head">
+    <h2>Visualización 3D</h2>
+    <div class="actions">
+      <button id="btn-view-pieces">Piezas (desde CSV)</button>
+      <button id="btn-view-model">Modelo SketchUp</button>
+    </div>
+  </div>
+  <div class="viewer-wrap">
+    <div id="viewer"></div>
+    <aside id="piece-info"><p class="hint">Hacé clic en una pieza para ver sus datos. Arrastrá con el mouse para rotar y acercar.</p></aside>
+  </div>
+  <div id="legend" class="legend"></div>
+</section>
+
+<section class="panel" id="panel-presupuesto">
+  <div class="panel-head">
+    <h2>Presupuesto / PDF</h2>
+    <div class="actions"><button id="btn-pdf" class="primary">📄 Generar PDF</button></div>
+  </div>
+  <p class="hint">El PDF se genera íntegramente en el navegador: logo, datos de la empresa, cliente, lista de piezas con subtotales, IVA y total.</p>
+  <div id="pdf-summary" class="summary"></div>
+</section>
+
+<section class="panel" id="panel-config">
+  <div class="panel-head"><h2>Datos comerciales</h2></div>
+  <div class="form-grid">
+    <label>Empresa <input id="cfg-empresa" placeholder="Carpintería San Martín"></label>
+    <label>CUIT <input id="cfg-cuit"></label>
+    <label>Dirección <input id="cfg-direccion"></label>
+    <label>Teléfono <input id="cfg-telefono"></label>
+    <label>Email <input id="cfg-email"></label>
+    <label>Moneda <input id="cfg-moneda" placeholder="$"></label>
+    <label>IVA % <input type="number" id="cfg-iva" value="21" min="0" max="100"></label>
+    <label>Logo <input type="file" id="cfg-logo" accept="image/*"></label>
+  </div>
+  <img id="cfg-logo-preview" class="logo-preview" alt="Logo">
+  <p><button id="btn-save-config" class="primary">Guardar configuración</button></p>
+</section>
+
+</main>
+
+<dialog id="dlg-project">
+  <form id="form-project" method="dialog">
+    <h3>Nuevo proyecto</h3>
+    <label>Nombre *<input name="nombre" required></label>
+    <label>Cliente<input name="cliente"></label>
+    <label>Fecha<input type="date" name="fecha"></label>
+    <label>Notas<textarea name="notas" rows="3"></textarea></label>
+    <menu>
+      <button value="cancel" formnovalidate>Cancelar</button>
+      <button id="btn-save-project" class="primary" value="default">Crear proyecto</button>
+    </menu>
+  </form>
+</dialog>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
